@@ -1,0 +1,37 @@
+
+> mentorship-matching-app@1.0.0 client
+> cd client && npm run dev
+
+
+> mentorship-client@1.0.0 dev
+> next dev
+
+   ▲ Next.js 14.0.4
+   - Local:        http://localhost:3000
+   - Environments: .env.local
+
+ ✓ Ready in 3.7s
+ ○ Compiling / ...
+ ✓ Compiled / in 7.5s (882 modules)
+ ✓ Compiled in 626ms (387 modules)
+(node:33144) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ○ Compiling /login ...
+ ✓ Compiled /login in 858ms (871 modules)
+ ○ Compiling /dashboard ...
+ ✓ Compiled /dashboard in 961ms (891 modules)
+ ○ Compiling /not-found ...
+ ✓ Compiled /not-found in 611ms (896 modules)
+ ○ Compiling /register ...
+ ✓ Compiled /register in 1568ms (916 modules)
+ ○ Compiling /chat ...
+ ✓ Compiled /chat in 1835ms (903 modules)
+ ✓ Compiled /not-found in 471ms (908 modules)
+ ○ Compiling /schedule ...
+ ✓ Compiled /schedule in 516ms (914 modules)
+ ✓ Compiled /mentees in 428ms (920 modules)
+   Reload env: .env.local
+ ✓ Compiled in 1293ms (921 modules)
+ ○ Compiling /schedule ...
+ ✓ Compiled /schedule in 579ms (516 modules)
+[?25h

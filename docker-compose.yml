@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: mentorship-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: mentorship-app
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - mentorship-network
+
+  # Backend API Server
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: mentorship-backend
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://admin:password123@mongodb:27017/mentorship-app?authSource=admin
+      JWT_SECRET: your-super-secret-jwt-key-change-in-production
+      SESSION_SECRET: your-session-secret-change-in-production
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:3000}
+      PORT: 3001
+    depends_on:
+      - mongodb
+    volumes:
+      - ./uploads:/app/uploads
+    networks:
+      - mentorship-network
+
+  # Frontend Next.js App
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: mentorship-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:5000/api
+      NEXT_PUBLIC_SOCKET_URL: http://localhost:5000
+      NEXT_PUBLIC_APP_NAME: Mentorship Matching App
+    depends_on:
+      - backend
+    networks:
+      - mentorship-network
+
+  # Python Matching Service
+  matching:
+    build:
+      context: ./matching
+      dockerfile: Dockerfile
+    container_name: mentorship-matching
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      FLASK_ENV: production
+      PORT: 3002
+      BACKEND_API_URL: http://backend:3001
+    volumes:
+      - ./matching:/app
+    networks:
+      - mentorship-network
+
+  # Redis for caching and sessions (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: mentorship-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - mentorship-network
+
+volumes:
+  mongodb_data:
+  redis_data:
+
+networks:
+  mentorship-network:
+    driver: bridge

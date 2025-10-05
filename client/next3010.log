@@ -1,0 +1,21 @@
+   ▲ Next.js 14.0.4
+   - Local:        http://localhost:3010
+   - Environments: .env.local
+
+Error: EINVAL: invalid argument, readlink 'C:\Users\Ayush\OneDrive\Desktop\decode\client\.next\server\app\mentorships'
+    at async Object.readlink (node:internal/fs/promises:976:10)
+    at async C:\Users\Ayush\OneDrive\Desktop\decode\client\node_modules\next\dist\lib\recursive-delete.js:58:30
+    at async Promise.all (index 1)
+    at async recursiveDelete (C:\Users\Ayush\OneDrive\Desktop\decode\client\node_modules\next\dist\lib\recursive-delete.js:51:5)
+    at async C:\Users\Ayush\OneDrive\Desktop\decode\client\node_modules\next\dist\lib\recursive-delete.js:68:17
+    at async Promise.all (index 0)
+    at async recursiveDelete (C:\Users\Ayush\OneDrive\Desktop\decode\client\node_modules\next\dist\lib\recursive-delete.js:51:5)
+    at async C:\Users\Ayush\OneDrive\Desktop\decode\client\node_modules\next\dist\lib\recursive-delete.js:68:17
+    at async Promise.all (index 4)
+    at async recursiveDelete (C:\Users\Ayush\OneDrive\Desktop\decode\client\node_modules\next\dist\lib\recursive-delete.js:51:5) {
+  errno: -4071,
+  code: 'EINVAL',
+  syscall: 'readlink',
+  path: 'C:\\Users\\Ayush\\OneDrive\\Desktop\\decode\\client\\.next\\server\\app\\mentorships'
+}
+[?25h

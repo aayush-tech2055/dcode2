@@ -1,0 +1,17 @@
+C:\Users\Ayush\OneDrive\Desktop\decode\server\routes\auth.js:91
+const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:3000';
+      ^
+
+SyntaxError: Identifier 'CLIENT_URL' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1691:18)
+    at Module._compile (node:internal/modules/cjs/loader:1734:20)
+    at Object..js (node:internal/modules/cjs/loader:1893:10)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+    at Module._load (node:internal/modules/cjs/loader:1299:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:244:24)
+    at Module.require (node:internal/modules/cjs/loader:1503:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (C:\Users\Ayush\OneDrive\Desktop\decode\server\index.js:11:20)
+
+Node.js v24.9.0
